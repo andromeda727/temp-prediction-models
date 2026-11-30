@@ -1,6 +1,7 @@
 import torch
 import numpy as np
 import torch.nn as nn
+import einops
 
 class StandardMLP(nn.Module):
     '''Creates a simple MLP module using a single linear layer (in_dim-->h_dim-->ReLU-->out_dim)'''
@@ -12,7 +13,8 @@ class StandardMLP(nn.Module):
 
     def forward(self, X):
         '''Assumes X is in (batch, in_vector) format [e.g. input is pre-flattened if necessary]'''
-        out = self.linear(X) # dim = (batch, 16)
-        out = self.activation(out) # dim = (batch, 16)
-        return self.linear2(out) # dim = (batch, 2)
+        out = self.linear(X) # dim = (batch, h_dim) -- h_dim = 16 in our implementation
+        out = self.activation(out) # dim = (batch, h_dim)
+        out = self.linear2(out) # dim = (batch, out_dim) -- out_dim = 2 in our implementation
+        return einops.rearrange(out, 'b f -> b 1 f') # dim = (batch, 1, out_dim)
 
