@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import einops
 
 
 class CETN(nn.Module):
@@ -36,4 +37,5 @@ class CETN(nn.Module):
         pred_out = self.prediction_in(pred_in)
         pred_out = self.ReLU(pred_out)
         pred_out = self.dropout(pred_out)
-        return self.prediction_out(pred_out) # shape = batch, out_dim
+        pred_out = self.prediction_out(pred_out) # shape = batch, out_dim
+        return einops.rearrange(pred_out, 'b f -> b 1 f') # shape = batch, 1, out_dim

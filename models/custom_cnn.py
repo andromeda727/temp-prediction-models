@@ -51,7 +51,7 @@ class CustomCNN(nn.Module):
 
         # apply activation and do third convolution (1d)
         in_convL3 = self.tanh(out_convL2) # dims = (batch, 1, seq_len, feature_dim)
-        in_convL3 = einops.rearrange(in_convL3, 'b c s f -> b s f', c=1) # dims = (batch, seq_len, feature_dim)
+        in_convL3 = einops.rearrange(in_convL3, 'b 1 s f -> b s f') # dims = (batch, seq_len, feature_dim)
         in_convL3 = self.pad1d(in_convL3) # dims = (batch, seq_len + 10, feature_dim)
         in_convL3 = einops.rearrange(in_convL3, 'b s f -> b f s') # dims = (batch, feature_dim, seq_len + 10)
         out_convL3 = self.conv1d(in_convL3) # dims = (batch, 1, seq_len)

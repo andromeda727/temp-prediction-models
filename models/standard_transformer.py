@@ -26,7 +26,7 @@ class SETN(nn.Module):
      dim_feedforward, and nheads. Simple ReLU activation for FFN. MLP prediction head takes d_model input, h_dim hidden dimension/width, and out_dim output.
      Architecture/Layers: input --> projection --> add positional encoding --> encoder layer 1 --> encoder layer 2 --> encoder layer 3 -->... remaining encoder layers --> MLP prediction head'''
 
-    def __init__(self, input_dim, d_model, dim_feedforward, nheads, h_dim, out_dim):
+    def __init__(self, input_dim, d_model, dim_feedforward, nheads, h_dim, out_dim, seq_len=144):
         super(SETN, self).__init__()
         self.projection = nn.Linear(input_dim, d_model)
         self.pos_encoding = PositionalEncoding(d_model, 200) # max of 200 just in case, should only ever have seq_len = 144 however.
@@ -37,10 +37,16 @@ class SETN(nn.Module):
         self.prediction_out = nn.Linear(h_dim, out_dim)
 
     def forward(self, x):
+        '''X must be of shape=(batch_size, seq_len, input_dimensions)'''
+        seq_len = len(x[0])
         enc_in = self.projection(x) # shape = batch, seq_len, d_model
         enc_in = self.pos_encoding(enc_in) # shape = batch, seq_len, d_model
         enc_out: torch.Tensor = self.full_encoder(enc_in) # shape = batch, seq_len, d_model -- define as torch.Tensor explicitly for pylance to recognize when calling mean() below
+        # pred_in = einops.rearrange(enc_out, 'b s e -> b (s e)') # flattened feature/embed tensor, shape = batch, seq_len*d_model
         pred_in = enc_out.mean(dim=1, keepdim=True) # mean of each feature  # shape = batch, 1, d_model
+        # pred_in = enc_out[:, seq_len - 1, :] # use just the last value for each example -- shape = (batch_size, 1, d_model)
+        # pred_in = einops.rearrange(pred_in, 'b o -> b 1 o')
         pred_out = self.prediction_in(pred_in) # shape = batch, 1, h_dim
         pred_out = self.prediction_out(pred_out) # shape = batch, 1, out_dim
+        # pred_out = einops.rearrange(pred_out, 'b o -> b 1 o')
         return pred_out
