@@ -15,7 +15,7 @@ from matplotlib import pyplot as plt
 from train.train import RMSELoss
 
 def main():
-    pre_trained = True # flag indicating whether to pull pre-trained model parameters or train models from scratch
+    pre_trained = False # flag indicating whether to pull pre-trained model parameters or train models from scratch
     do_test = True # flag indicating whether to perform final testing on models and display results
 
     # set a manual, constant seed of 42 for most random number generators (numpy, torch, etc.)
