@@ -15,14 +15,13 @@ class RMSELoss(nn.Module):
     def forward(self, pred: torch.Tensor, actual: torch.Tensor):
         return torch.sqrt(self.mse(pred, actual) + self.eps)
 
-def train(epochs:int, model:nn.Module, xdata:torch.Tensor, ydata:torch.Tensor, batch_size=-1, scaler:StandardScaler | None = None, loss_func:int = 1, opt_method:int = 1, eval_metric = 1, lr:float = 0.01, validation_X = None, validation_y = None, diagnostics: bool = True) -> tuple[list, list, list, list]:
+def train(epochs:int, model:nn.Module, xdata:torch.Tensor, ydata:torch.Tensor, scaler:StandardScaler | None = None, loss_func:int = 1, opt_method:int = 1, eval_metric = 1, lr:float = 0.01, validation_X = None, validation_y = None, diagnostics: bool = True) -> tuple[list, list, list, list]:
     '''Train the given model using the given data
     Params:
         epochs: # of epochs to train for
         model: model to train
         xdata: training data to use for prediction
         ydata: true training values to predict against
-        batch_size: minibatch size to use, -1 does a full batch each pass.
         scaler: scaler used for normalization of target values, if any
         loss_func: integer taking values 1 or 2 to choose loss function -- 1=MSE, 2=Huber
         opt_method: integer taking values 1 or 2 to choose optimization method -- 1=SGD, 2=Adam
