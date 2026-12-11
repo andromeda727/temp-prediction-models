@@ -5,7 +5,7 @@ import einops
 # Author: James Connolly
 
 class StandardMLP(nn.Module):
-    '''Creates a simple MLP module using a single linear layer (in_dim-->h_dim-->ReLU-->out_dim)'''
+    '''Creates a simple MLP module using two linear layers with one hidden layer (in_dim-->h_dim-->ReLU-->out_dim)'''
     def __init__(self, in_dim, h_dim, out_dim):
         super(StandardMLP, self).__init__()
         self.linear = nn.Linear(in_dim, h_dim)

@@ -18,7 +18,7 @@ from train.train import RMSELoss
 # Initial versions by James, updates and later versions, including current, by Anthony
 
 def main():
-    pre_trained = False # flag indicating whether to pull pre-trained model parameters or train models from scratch
+    pre_trained = True # flag indicating whether to pull pre-trained model parameters or train models from scratch
     do_test = True # flag indicating whether to perform final testing on models and display results
 
     # set a manual, constant seed for most random number generators (numpy, torch, etc.)
@@ -93,10 +93,10 @@ def main():
     cetn = CETN(12, 96, 384, 4, 192, 2).to(device)
 
     if pre_trained:
-        smlp.load_state_dict(torch.load(save_dir / "smlp_weights.pth", weights_only=True))
-        setn.load_state_dict(torch.load(save_dir / "setn_weights.pth", weights_only=True))
-        ccnn.load_state_dict(torch.load(save_dir / "ccnn_weights.pth", weights_only=True))
-        cetn.load_state_dict(torch.load(save_dir / "cetn_weights.pth", weights_only=True))
+        smlp.load_state_dict(torch.load(save_dir / "smlp_weights.pth", weights_only=True, map_location=device))
+        setn.load_state_dict(torch.load(save_dir / "setn_weights.pth", weights_only=True, map_location=device))
+        ccnn.load_state_dict(torch.load(save_dir / "ccnn_weights.pth", weights_only=True, map_location=device))
+        cetn.load_state_dict(torch.load(save_dir / "cetn_weights.pth", weights_only=True, map_location=device))
 
     
     if not pre_trained:
@@ -166,7 +166,6 @@ def main():
         plt.title('CETN RMSE Over Time')
 
         plt.show()
-        ## TODO DO NOT TEST YET! CHECK VALIDATION RESULTS AND TWEAK MODELS AS NEEDED FIRST.
     
     if do_test:
         # test models, and print training, validation, and test reults to console. Also stores actual predictions for use if needed (though they are unused

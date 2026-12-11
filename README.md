@@ -4,7 +4,7 @@ In this repository, we explore the effectiveness of various different neural net
 
 # Models
 
-For now, we plan to try 4 different neural network models:
+We implemented 4 different neural network models:
 
 Standard MLP
 
@@ -20,7 +20,7 @@ See more details about each model and their architectures within their respectiv
 
 This repository is organized into a few different folders: "data", "models", and "train", which contain python code pertaining to each of those steps in our ML process. 
 
-"data" contains the original csv file, as well as a restructured/processed data csv for use with the models, and the python code used to create that processed data.
+"data" contains the original csv file, as well as a restructured/processed data .npz file for use with the models, and the python code used to create that processed data.
 
 "models" contains each of our NN models, described above.
     "models/saved" includes pre-trained models, stored as sets of weights, which can be loaded and used without having to re-train.
