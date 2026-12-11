@@ -3,6 +3,7 @@ import numpy as np
 import einops
 import torch.nn as nn
 import math
+# Author: Anthony Snider
 
 class PositionalEncoding(nn.Module):
     '''Classic Sinusoidal Positional Encoding Implementation, all credit to GeeksForGeeks for this particular implementation: https://www.geeksforgeeks.org/deep-learning/transformer-using-pytorch/'''
@@ -38,15 +39,10 @@ class SETN(nn.Module):
 
     def forward(self, x):
         '''X must be of shape=(batch_size, seq_len, input_dimensions)'''
-        seq_len = len(x[0])
         enc_in = self.projection(x) # shape = batch, seq_len, d_model
         enc_in = self.pos_encoding(enc_in) # shape = batch, seq_len, d_model
         enc_out: torch.Tensor = self.full_encoder(enc_in) # shape = batch, seq_len, d_model -- define as torch.Tensor explicitly for pylance to recognize when calling mean() below
-        # pred_in = einops.rearrange(enc_out, 'b s e -> b (s e)') # flattened feature/embed tensor, shape = batch, seq_len*d_model
         pred_in = enc_out.mean(dim=1, keepdim=True) # mean of each feature  # shape = batch, 1, d_model
-        # pred_in = enc_out[:, seq_len - 1, :] # use just the last value for each example -- shape = (batch_size, 1, d_model)
-        # pred_in = einops.rearrange(pred_in, 'b o -> b 1 o')
         pred_out = self.prediction_in(pred_in) # shape = batch, 1, h_dim
         pred_out = self.prediction_out(pred_out) # shape = batch, 1, out_dim
-        # pred_out = einops.rearrange(pred_out, 'b o -> b 1 o')
         return pred_out

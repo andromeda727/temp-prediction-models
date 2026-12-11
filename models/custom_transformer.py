@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 import einops
 
+# Author: James Connolly
+
 
 class CETN(nn.Module):
     '''Custom encoder transformer with learned positional encodings and a CNN/MLP prediction head.'''

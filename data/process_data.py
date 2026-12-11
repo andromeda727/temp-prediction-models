@@ -5,6 +5,8 @@ from pathlib import Path
 import einops
 import numpy as np
 
+# Author: Anthony Snider w/ edits from James Connolly
+
 
 def create_processed_data(path_to_raw: Path, path_to_processed: Path, overwrite: bool = False) -> tuple[bool, StandardScaler | None]:
     '''function for processing raw Jena climate data csv into usable data for our ML problem

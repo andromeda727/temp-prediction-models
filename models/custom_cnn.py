@@ -3,6 +3,7 @@ import numpy as np
 import einops
 import torch.nn as nn
 import math
+# Author: Anthony Snider
 
 class CustomCNN(nn.Module):
     '''Custom CNN Model utilizing 3 convolution layers, 2 Conv2d and 1 Conv1d, as well as an MLP projection "head" following convolution. 
@@ -26,12 +27,12 @@ class CustomCNN(nn.Module):
         super(CustomCNN, self).__init__()
         self.pad2d = nn.ZeroPad2d(1)
 
-        self.conv2d_1 = nn.Conv2d(1, 3, 3) # TODO
+        self.conv2d_1 = nn.Conv2d(1, 3, 3)
         self.tanh = nn.Tanh()
-        self.conv2d_2 = nn.Conv2d(3, 1, 3) # TODO
+        self.conv2d_2 = nn.Conv2d(3, 1, 3)
 
         self.pad1d = nn.ZeroPad2d((0, 0, 5, 5))
-        self.conv1d = nn.Conv1d(f_dim, 1, 11) # TODO
+        self.conv1d = nn.Conv1d(f_dim, 1, 11)
 
         self.MLP_in = nn.Linear(seq_length, h_dim)
         self.ReLU = nn.ReLU()

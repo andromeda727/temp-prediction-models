@@ -2,6 +2,7 @@ import torch
 import numpy as np
 import torch.nn as nn
 import einops
+# Author: James Connolly
 
 class StandardMLP(nn.Module):
     '''Creates a simple MLP module using a single linear layer (in_dim-->h_dim-->ReLU-->out_dim)'''

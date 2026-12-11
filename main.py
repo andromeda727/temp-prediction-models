@@ -14,11 +14,14 @@ import matplotlib
 from matplotlib import pyplot as plt
 from train.train import RMSELoss
 
+# Author: James Connolly & Anthony Snider
+# Initial versions by James, updates and later versions, including current, by Anthony
+
 def main():
     pre_trained = False # flag indicating whether to pull pre-trained model parameters or train models from scratch
     do_test = True # flag indicating whether to perform final testing on models and display results
 
-    # set a manual, constant seed of 42 for most random number generators (numpy, torch, etc.)
+    # set a manual, constant seed for most random number generators (numpy, torch, etc.)
     seed=42
     seed_everything(seed, workers=True)
 
@@ -48,7 +51,6 @@ def main():
         print(f"Days: train={len(X_train)}, validation={len(X_val)}, test={len(X_test)}")
 
     print(f'Training data shape: {X_train.shape}\n')
-    # input_size = X_train.shape[1] * X_train.shape[2] = 144 * 12
 
     # make sure y tensors are in correct shape
     y_train, y_val, y_test = einops.rearrange(y_train, 'b o -> b 1 o'), einops.rearrange(y_val, 'b o -> b 1 o'), einops.rearrange(y_test, 'b o -> b 1 o')
@@ -96,11 +98,6 @@ def main():
         ccnn.load_state_dict(torch.load(save_dir / "ccnn_weights.pth", weights_only=True))
         cetn.load_state_dict(torch.load(save_dir / "cetn_weights.pth", weights_only=True))
 
-
-    # print(f'X_train shape: {X_train.shape}\n')
-    # print(f'y_train shape: {y_train.shape}\n')
-    # print(f'X_val shape: {X_val.shape}\n')
-    # print(f'y_val shape: {y_val.shape}\n')
     
     if not pre_trained:
         # train models
@@ -172,6 +169,8 @@ def main():
         ## TODO DO NOT TEST YET! CHECK VALIDATION RESULTS AND TWEAK MODELS AS NEEDED FIRST.
     
     if do_test:
+        # test models, and print training, validation, and test reults to console. Also stores actual predictions for use if needed (though they are unused
+        # in the current implementation)
         smlp_test_rmse, smlp_test_mae, smlp_preds = test(smlp, X_test_mlp, y_test)
         setn_test_rmse, setn_test_mae, setn_preds = test(setn, X_test, y_test)
         ccnn_test_rmse, ccnn_test_mae, ccnn_preds = test(ccnn, X_test, y_test)

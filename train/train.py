@@ -3,6 +3,8 @@ import torch.nn as nn
 from sklearn.preprocessing import StandardScaler
 import numpy as np
 
+# Author: Anthony Snider (adapted from programs 4/5)
+
 # simple implementation of RMSE loss criterion for use during training or elsewhere if needed
 class RMSELoss(nn.Module):
     def __init__(self, eps=1e-6):
